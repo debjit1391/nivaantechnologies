@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import ServiceCard from "./ServiceCard";
+import Reveal from "./Reveal";
 
 export default function ServiceList({ items, pageSize = 3, cardBg }) {
   const [page, setPage] = useState(1);
@@ -23,8 +24,10 @@ export default function ServiceList({ items, pageSize = 3, cardBg }) {
   return (
     <div ref={topRef} className="scroll-mt-28">
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {visible.map((item) => (
-          <ServiceCard key={item.href} item={item} cardBg={cardBg} />
+        {visible.map((item, i) => (
+          <Reveal key={`${page}-${item.href}`} delay={i * 110} className="h-full">
+            <ServiceCard item={item} cardBg={cardBg} />
+          </Reveal>
         ))}
       </div>
 

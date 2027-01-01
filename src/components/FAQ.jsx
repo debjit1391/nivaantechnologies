@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { ArrowRight, Minus, Plus } from "lucide-react";
 import { site } from "@/lib/site";
+import Reveal from "./Reveal";
 
 const faqs = [
   {
@@ -51,7 +52,7 @@ export default function FAQ() {
     <section id="faq" className="bg-white py-16 sm:py-24">
       <div className="mx-auto grid max-w-7xl items-stretch gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_1.15fr]">
         {/* Left: heading + help card */}
-        <div className="flex flex-col justify-between gap-12">
+        <Reveal variant="left" className="flex flex-col justify-between gap-12">
           <div className="text-center lg:text-left">
             <span className="inline-flex items-center gap-2.5 rounded-full border border-navy/10 bg-white px-4 py-2 text-sm font-semibold text-navy shadow-sm">
               <Asterisk className="h-4 w-4 text-[#2f6fe0]" />
@@ -93,10 +94,10 @@ export default function FAQ() {
               </a>
             </div>
           </div>
-        </div>
+        </Reveal>
 
         {/* Right: accordion panel */}
-        <div className="space-y-3 rounded-[28px] bg-[#f4f5f8] p-4 sm:p-5">
+        <Reveal variant="right" delay={140} className="space-y-3 rounded-[28px] bg-[#f4f5f8] p-4 sm:p-5">
           {faqs.map((f, i) => {
             const isOpen = open === i;
             return (
@@ -128,7 +129,7 @@ export default function FAQ() {
               </div>
             );
           })}
-        </div>
+        </Reveal>
       </div>
     </section>
   );

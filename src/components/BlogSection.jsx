@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { blogs } from "@/lib/blogs";
+import Reveal from "./Reveal";
 
 function Asterisk({ className = "" }) {
   return (
@@ -21,7 +22,7 @@ export default function BlogSection() {
   return (
     <section id="blog" className="bg-[#f4f5f8] py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="mx-auto max-w-2xl text-center">
+        <Reveal className="mx-auto max-w-2xl text-center">
           <span className="inline-flex items-center gap-2.5 rounded-full border border-navy/10 bg-white px-4 py-2 text-sm font-semibold text-navy shadow-sm">
             <Asterisk className="h-4 w-4 text-[#2f6fe0]" />
             Latest Blog
@@ -32,12 +33,14 @@ export default function BlogSection() {
           <p className="mt-4 text-base leading-relaxed text-slate-600">
             Simple guides on computer repair, CCTV and printer care from our technicians.
           </p>
-        </div>
+        </Reveal>
 
         <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {posts.map((post) => (
-            <article
+          {posts.map((post, i) => (
+            <Reveal
+              as="article"
               key={post.slug}
+              delay={i * 120}
               className="flex flex-col rounded-[22px] bg-white p-5 shadow-[0_1px_2px_rgba(8,28,61,0.04)] ring-1 ring-navy/5 transition hover:-translate-y-1 hover:shadow-lg"
             >
               <Link href={`/blog/${post.slug}`} className="relative block aspect-[16/11] overflow-hidden rounded-2xl">
@@ -71,7 +74,7 @@ export default function BlogSection() {
                   </div>
                 </div>
               </div>
-            </article>
+            </Reveal>
           ))}
         </div>
 

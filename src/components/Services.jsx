@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Sparkles } from "lucide-react";
 import ServiceCard from "./ServiceCard";
+import Reveal from "./Reveal";
 import { serviceCategories } from "@/lib/services";
 
 export default function Services() {
@@ -20,7 +21,7 @@ export default function Services() {
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         {/* Heading */}
-        <div className="mx-auto max-w-2xl text-center">
+        <Reveal className="mx-auto max-w-2xl text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-navy/10 bg-white px-4 py-2 text-sm font-semibold text-navy shadow-sm">
             <Sparkles className="h-4 w-4 text-[#2f6fe0]" />
             Our Services
@@ -34,16 +35,17 @@ export default function Services() {
             Computer repair, networking, server care, CCTV maintenance and printer service — all
             under one roof.
           </p>
-        </div>
+        </Reveal>
 
         {/* Main service cards */}
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((item) => (
-            <ServiceCard
-              key={item.href}
-              item={item}
-              cardBg="bg-white shadow-[0_1px_2px_rgba(8,28,61,0.04)]"
-            />
+          {items.map((item, i) => (
+            <Reveal key={item.href} delay={(i % 3) * 110} className="h-full">
+              <ServiceCard
+                item={item}
+                cardBg="bg-white shadow-[0_1px_2px_rgba(8,28,61,0.04)]"
+              />
+            </Reveal>
           ))}
         </div>
 

@@ -1,50 +1,56 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-export default function Reveal({ children, className = "", delay = 0 }) {
+gsap.registerPlugin(ScrollTrigger);
+
+const FROM = {
+  up: { y: 44, opacity: 0 },
+  down: { y: -44, opacity: 0 },
+  left: { x: -56, opacity: 0 },
+  right: { x: 56, opacity: 0 },
+  zoom: { scale: 0.94, opacity: 0 },
+  fade: { opacity: 0 },
+};
+
+export default function Reveal({
+  children,
+  className = "",
+  delay = 0,
+  duration = 0.85,
+  variant = "up",
+  as: Tag = "div",
+  ...rest
+}) {
   const ref = useRef(null);
-  const [visible, setVisible] = useState(false);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
-    let done = false;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const show = () => {
-      if (done) return;
-      done = true;
-      setVisible(true);
-      cleanup();
-    };
+    const ctx = gsap.context(() => {
+      gsap.from(el, {
+        ...(FROM[variant] || FROM.up),
+        duration,
+        delay: delay / 1000,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: el,
+          start: "top 88%",
+          once: true,
+        },
+      });
+    });
 
-    const check = () => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.92 && rect.bottom > 0) show();
-    };
-
-    const cleanup = () => {
-      window.removeEventListener("scroll", check);
-      window.removeEventListener("resize", check);
-      clearTimeout(fallback);
-    };
-
-    const fallback = setTimeout(show, 1500);
-
-    window.addEventListener("scroll", check, { passive: true });
-    window.addEventListener("resize", check);
-    check();
-
-    return cleanup;
-  }, []);
+    return () => ctx.revert();
+  }, [variant, delay, duration]);
 
   return (
-    <div
-      ref={ref}
-      style={{ transitionDelay: `${delay}ms` }}
-      className={`reveal ${visible ? "is-visible" : ""} ${className}`}
-    >
+    <Tag ref={ref} className={className} {...rest}>
       {children}
-    </div>
+    </Tag>
   );
 }

@@ -62,27 +62,15 @@ export default function Home() {
           </div>
         </div>
 
-        <Reveal>
-          <Services />
-        </Reveal>
-        <Reveal>
-          <WhyUs />
-        </Reveal>
-        <Reveal>
-          <Process />
-        </Reveal>
-        <Reveal>
-          <Testimonials />
-        </Reveal>
-        <Reveal>
-          <FAQ />
-        </Reveal>
-        <Reveal>
+        <Services />
+        <WhyUs />
+        <Process />
+        <Testimonials />
+        <FAQ />
+        <Reveal variant="zoom" duration={0.9}>
           <BookingForm />
         </Reveal>
-        <Reveal>
-          <BlogSection />
-        </Reveal>
+        <BlogSection />
       </main>
       <Footer />
       <BackToTop />

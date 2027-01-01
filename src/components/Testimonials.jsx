@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Quote, Star } from "lucide-react";
+import Reveal from "./Reveal";
 
 const reviews = [
   {
@@ -50,7 +51,7 @@ export default function Testimonials() {
   return (
     <section id="reviews" className="bg-white py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="mx-auto max-w-2xl text-center">
+        <Reveal className="mx-auto max-w-2xl text-center">
           <span className="text-sm font-extrabold uppercase tracking-[0.2em] text-brand">Reviews</span>
           <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">
             Trusted by homes &amp; offices
@@ -58,11 +59,12 @@ export default function Testimonials() {
           <p className="mt-4 text-lg text-slate-600">
             Real words from customers who called us for repair, CCTV and printer service.
           </p>
-        </div>
+        </Reveal>
 
         <div className="mt-12 grid gap-6 lg:grid-cols-[1.85fr_1fr] lg:items-stretch">
           {/* Reviews card */}
-          <div
+          <Reveal
+            variant="left"
             className="flex min-w-0 flex-col rounded-[1.75rem] border border-navy/10 bg-white p-6 shadow-[0_20px_60px_rgba(8,28,61,0.06)] sm:p-10"
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
@@ -133,10 +135,10 @@ export default function Testimonials() {
                 />
               ))}
             </div>
-          </div>
+          </Reveal>
 
           {/* Stats photo card */}
-          <div className="relative min-h-[420px] overflow-hidden rounded-[1.75rem] bg-navy lg:min-h-0">
+          <Reveal variant="right" delay={140} className="relative min-h-[420px] overflow-hidden rounded-[1.75rem] bg-navy lg:min-h-0">
             <img
               src="/whyus-1.png"
               alt="Nivaan Technologies technician repairing a laptop"
@@ -154,7 +156,7 @@ export default function Testimonials() {
                 </div>
               ))}
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>
